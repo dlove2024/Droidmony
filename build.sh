@@ -11,6 +11,9 @@ ln -s "$OLD/build/chip/libhuks_ca_hdi.z.so" "$OLD/build/upstream-main/build/chip
 if [ -d "$OLD/build/libdrm" ]; then
     ln -s "$OLD/build/libdrm" "$OLD/build/upstream-main/build/libdrm"
 fi
+if [ -d "$OLD/build/gles" ]; then
+    ln -s "$OLD/build/gles" "$OLD/build/upstream-main/build/gles"
+fi
 cd "$OLD/build/upstream-main"
 sh drivers/mali/kirin.sh
 sh build.sh all

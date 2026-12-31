@@ -3,11 +3,11 @@
 set -e
 OLD=$PWD
 git clone --depth 1 https://github.com/NarYuki/Droidmony.git "$OLD/build/upstream-main"
-mkdir -p "$OLD/build/upstream-main/build/chip"
+mkdir -p "$OLD/build/upstream-main/build"
 ln -s "$OLD/build/sysroot" "$OLD/build/upstream-main/build/sysroot"
 ln -s "$OLD/build/vulkan.tu.so" "$OLD/build/upstream-main/build/vulkan.tu.so"
 ln -s "$OLD/build/vulkan.mali.so" "$OLD/build/upstream-main/build/vulkan.mali.so"
-ln -s "$OLD/build/chip/libhuks_ca_hdi.z.so" "$OLD/build/upstream-main/build/chip/libhuks_ca_hdi.z.so"
+ln -s "$OLD/build/chip" "$OLD/build/upstream-main/build/chip"
 if [ -d "$OLD/build/libdrm" ]; then
     ln -s "$OLD/build/libdrm" "$OLD/build/upstream-main/build/libdrm"
 fi

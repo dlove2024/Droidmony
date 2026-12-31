@@ -7,7 +7,7 @@ mkdir -p "$OLD/build/upstream-main/build"
 ln -s "$OLD/build/sysroot" "$OLD/build/upstream-main/build/sysroot"
 ln -s "$OLD/build/vulkan.tu.so" "$OLD/build/upstream-main/build/vulkan.tu.so"
 ln -s "$OLD/build/vulkan.mali.so" "$OLD/build/upstream-main/build/vulkan.mali.so"
-ln -s "$OLD/build/chip" "$OLD/build/upstream-main/build/chip"
+
 if [ -d "$OLD/build/libdrm" ]; then
     ln -s "$OLD/build/libdrm" "$OLD/build/upstream-main/build/libdrm"
 fi
@@ -15,6 +15,7 @@ if [ -d "$OLD/build/gles" ]; then
     ln -s "$OLD/build/gles" "$OLD/build/upstream-main/build/gles"
 fi
 cd "$OLD/build/upstream-main"
+sh chip/build.sh
 sh drivers/mali/kirin.sh
 sh build.sh all
 cp build/droidmony.apk "$OLD/build/droidmony.apk"
